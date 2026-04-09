@@ -1,0 +1,2 @@
+# class TaskModel:
+#     # DB structure
