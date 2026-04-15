@@ -1,40 +1,44 @@
 #	This is the business logic layer
 
+from app.db import models
+
 tasks = []
 
 task_id = 1
 
-def get_all_tasks():
-    return tasks
+def get_all_tasks(db):
+    return db.query(models.TaskModel).all()
 
-def create_task(task):
-    global task_id
 
-    task_dict = task.model_dump()
-    task_dict['task_id'] = task_id
-    task_id += 1
-    tasks.append(task_dict)
-    return task_dict
+def create_task(db, task):
+    db_task = models.TaskModel(title=task.title, completed=task.completd)
+    db.add(db_task)
+    db.commit()
+    db.refresh(db_task)
+    return db_task
 
-def get_task(task_id):
-    for t in tasks:
-        if t['task_id'] == task_id:
-            return t
+
+def get_task(db, task_id):
+    return db.query(models.TaskModel).filter(models.TaskModel.id == task_id).first()
+
+
+def update_task(db, task_id, updated):
+    task = get_task(db, task_id)
+    if task:
+            task.title = updated.title
+            task.completed = updated.completed
+            db.commit()
+            return task
     return None
 
 
-def update_task(task_id, updated):
-    for t in tasks:
-        if t['task_id'] == task_id:
-            t.update(updated.model_dump())
-            return t
-    return None
-
-
-def delete_tasks(task_id):
-    for t in tasks:
-        if t['task_id'] == task_id:
-            tasks.remove(t)
-            return True
+def delete_tasks(db, task_id):
+    task = get_task(db, task_id)
+    if task:
+        db.delete(task)
+        db.commit()
+        return True
     return False
+
+
 

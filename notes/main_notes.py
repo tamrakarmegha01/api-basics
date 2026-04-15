@@ -224,3 +224,88 @@ services -> business logic
 schemas -> request/response validation
 models -> DB structure (later)
 '''
+'''
+I have 
+
+
+# Till now
+# Route → Service → Data
+Project Till now: refer this commit: https://github.com/tamrakarmegha01/api-basics/commit/a04db95cc19e93f01e4f1e8322f497788c0c83b8
+
+
+
+#now we'll add sqllite database
+🧠 1️⃣ WHY We Add Database (Very Important)
+
+Right now your system:
+
+task = []
+
+❌ Problems:
+	•	Data lost when app restarts
+	•	Not scalable
+	•	Not shared across instances
+	•	Not production-ready
+
+    ✅ With Database (now sqllite then PostgreSQL)
+
+You get:
+
+✔ Persistent data
+✔ Scalable system
+✔ Multiple users support
+✔ Real-world backend behavior
+
+🧠 2️⃣ WHAT We Are Adding
+
+We will introduce:
+
+🔵 PostgreSQL
+
+👉 Actual database where data is stored
+
+🟣 SQLAlchemy
+
+👉 Python ORM (Object Relational Mapper)
+
+👉 Converts:
+
+Task(title="abc")
+Flow after this ->
+
+Request → Route → Service → SQLAlchemy → PostgreSQL
+
+
+🧠 3️⃣ Key Concepts (Must Understand)
+
+⸻
+
+🟢 ORM (Very Important)
+
+Instead of writing SQL:
+
+SELECT * FROM tasks
+we write
+
+db.query(Task).all()
+cleaner+ safer
+
+Model vs Schema
+
+Type -> Purpose
+Schema (Pydantic) ---> API input/output
+Model (SQLAlchemy) ---> Database -> structure
+
+New Project structure
+app/
+ ├── main.py
+ ├── db/
+ │     ├── database.py
+ │     └── models.py
+ ├── schemas.py
+ ├── routes/
+ │     └── tasks.py
+ ├── services/
+ │     └── task_service.py
+
+'''
