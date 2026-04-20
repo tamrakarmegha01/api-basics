@@ -1,6 +1,5 @@
 from fastapi import FastAPI
 from app.routes import tasks
-
 from app.db.database import SessionLocal, engine, Base
 from app.db import models
 

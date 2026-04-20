@@ -1,17 +1,16 @@
 #	This is the business logic layer
 
-from app.db import models
+from app.db.models import TaskModel
+import app.db.models as m
+print(dir(m))
 
-tasks = []
-
-task_id = 1
 
 def get_all_tasks(db):
-    return db.query(models.TaskModel).all()
+    return db.query(TaskModel).all()
 
 
 def create_task(db, task):
-    db_task = models.TaskModel(title=task.title, completed=task.completd)
+    db_task = TaskModel(title=task.title, completed=task.completed)
     db.add(db_task)
     db.commit()
     db.refresh(db_task)
@@ -19,7 +18,7 @@ def create_task(db, task):
 
 
 def get_task(db, task_id):
-    return db.query(models.TaskModel).filter(models.TaskModel.id == task_id).first()
+    return db.query(TaskModel).filter(TaskModel.id == task_id).first()
 
 
 def update_task(db, task_id, updated):
@@ -32,7 +31,7 @@ def update_task(db, task_id, updated):
     return None
 
 
-def delete_tasks(db, task_id):
+def delete_task(db, task_id):
     task = get_task(db, task_id)
     if task:
         db.delete(task)

@@ -12,5 +12,5 @@ class Task(BaseModel):
     completed: bool = False
 
 class TaskResponse(Task):
-    task_id: int
+    id: int
 

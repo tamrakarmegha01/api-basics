@@ -1,311 +1,312 @@
-# # You can find the initail levels of building API in one note
+# # # You can find the initail levels of building API in one note
 
-# #LEVEL-1 -> basic CRUD
+# # #LEVEL-1 -> basic CRUD
 
-from fastapi import FastAPI
+# from fastapi import FastAPI
 
-app = FastAPI()
+# app = FastAPI()
 
-tasks = []
+# tasks = []
 
-@app.get("/health")
-def health():
-    return {"status": "OK"}
+# @app.get("/health")
+# def health():
+#     return {"status": "OK"}
 
-@app.post("/tasks")
-def create(task_data: dict):
-    tasks.append(task_data)
-    return task_data
+# @app.post("/tasks")
+# def create(task_data: dict):
+#     tasks.append(task_data)
+#     return task_data
 
-@app.get("/tasks")
-def get_tasks():
-    return tasks
-
-
-
-# #LEVEL-2 -> add id in post
-from fastapi import FastAPI
-
-app = FastAPI()
-
-tasks = []
-
-@app.get("/health")
-def health():
-    return {"status": "OK"}
-
-task_id = 1
-
-@app.get("/tasks")
-def get_tasks():
-    return tasks
-
-@app.post("/tasks")
-def create_task(task: dict):
-    global task_id
-    task["id"] = task_id
-    task_id += 1
-    tasks.append(task)
-    return task
-
-# level up get details by id
-
-@app.get("/tasks/{id}")
-def get_task(id: int):
-    for t in tasks:
-        if t["id"] == id:
-            return t
-    return {"error": "Not Found"}
+# @app.get("/tasks")
+# def get_tasks():
+#     return tasks
 
 
-#LEVEL-3 -> Use Pydantic( most imp) stop using dict
 
-from fastapi import FastAPI
-from pydantic import BaseModel
+# # #LEVEL-2 -> add id in post
+# from fastapi import FastAPI
 
+# app = FastAPI()
 
-class Task(BaseModel):
-    title: str
-    completed: bool = False
+# tasks = []
 
-app = FastAPI()
+# @app.get("/health")
+# def health():
+#     return {"status": "OK"}
 
-tasks = []
+# task_id = 1
 
-@app.get("/health")
-def health():
-    return {"status": "OK"}
+# @app.get("/tasks")
+# def get_tasks():
+#     return tasks
 
+# @app.post("/tasks")
+# def create_task(task: dict):
+#     global task_id
+#     task["id"] = task_id
+#     task_id += 1
+#     tasks.append(task)
+#     return task
 
-@app.post("/tasks")
-def create_task(task: Task):
-    task_dict = task.dict()
-    tasks.append(task_dict)
-    return task_dict
+# # level up get details by id
 
-@app.get("/tasks")
-def get_tasks():
-    return tasks
-
-
-#Level 4: add update, delete
-
-from fastapi import FastAPI
-from pydantic import BaseModel
-import logging
-
-# Configure logging
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-app = FastAPI()
-
-tasks = []
-task_id = 1
-
-class Task(BaseModel):
-    title: str
-    completed: bool = False
-
-@app.get("/health")
-def health_check():
-    return {"Status": "OK"}
+# @app.get("/tasks/{id}")
+# def get_task(id: int):
+#     for t in tasks:
+#         if t["id"] == id:
+#             return t
+#     return {"error": "Not Found"}
 
 
-@app.get("/tasks")
-def get_all_tasks():
-    return tasks
+# #LEVEL-3 -> Use Pydantic( most imp) stop using dict
+
+# from fastapi import FastAPI
+# from pydantic import BaseModel
 
 
-@app.post("/tasks")
-def create_new_task(task: Task):
-    logger.info("Creating a new task")
-    global task_id
-    task_dict = task.model_dump()
-    task_dict["id"] = task_id
-    task_id += 1
-    tasks.append(task_dict)
-    return task_dict
+# class Task(BaseModel):
+#     title: str
+#     completed: bool = False
+
+# app = FastAPI()
+
+# tasks = []
+
+# @app.get("/health")
+# def health():
+#     return {"status": "OK"}
 
 
-@app.get("/tasks/{id}")
-def get_task_by_id(id: int):
-    for t in tasks:
-        if t["id"] == id:
-            return t
+# @app.post("/tasks")
+# def create_task(task: Task):
+#     task_dict = task.dict()
+#     tasks.append(task_dict)
+#     return task_dict
+
+# @app.get("/tasks")
+# def get_tasks():
+#     return tasks
+
+
+# #Level 4: add update, delete
+
+# from fastapi import FastAPI
+# from pydantic import BaseModel
+# import logging
+
+# # Configure logging
+# logging.basicConfig(level=logging.INFO)
+# logger = logging.getLogger(__name__)
+
+# app = FastAPI()
+
+# tasks = []
+# task_id = 1
+
+# class Task(BaseModel):
+#     title: str
+#     completed: bool = False
+
+# @app.get("/health")
+# def health_check():
+#     return {"Status": "OK"}
+
+
+# @app.get("/tasks")
+# def get_all_tasks():
+#     return tasks
+
+
+# @app.post("/tasks")
+# def create_new_task(task: Task):
+#     logger.info("Creating a new task")
+#     global task_id
+#     task_dict = task.model_dump()
+#     task_dict["id"] = task_id
+#     task_id += 1
+#     tasks.append(task_dict)
+#     return task_dict
+
+
+# @app.get("/tasks/{id}")
+# def get_task_by_id(id: int):
+#     for t in tasks:
+#         if t["id"] == id:
+#             return t
         
-    return {"error": "Not Found"}
+#     return {"error": "Not Found"}
 
-@app.put("/tasks/{id}")
-def update_task(id: int, updated: Task):
-    for t in tasks:
-        if t["id"] == id:
-            t.update(updated.model_dump())
-            return t
-    return {"error": "Not Found"}
-
-
-@app.delete("/tasks/{id}")
-def delete_task(id: int):
-    for t in tasks:
-        if t["id"] == id:
-            tasks.remove(t)
-            return {"message": "Deleted", "id": id}
-    return {"error": "Not Found"}
+# @app.put("/tasks/{id}")
+# def update_task(id: int, updated: Task):
+#     for t in tasks:
+#         if t["id"] == id:
+#             t.update(updated.model_dump())
+#             return t
+#     return {"error": "Not Found"}
 
 
-
-''' 
-⚠️ 2️⃣ What Needs Improvement (Important) after Level 4
-
-🔴 Issue 1: Global Variables
-
-tasks = []
-task_id = 1
-
-❌ Problem:
-	•	Not scalable
-	•	Not thread-safe
-	•	Data lost on restart
-
-👉 In real systems → use database
-
-🔴 Issue 2: Error Handling
-
-return {"error": "Not Found"}
-
-❌ Not correct for APIs
-
-👉 Should return proper HTTP status codes
-
-🔴 Issue 3: No Separation of Concerns
-
-Everything in one file:
-	•	routes
-	•	logic
-	•	models
-
-👉 Not scalable
-
-⸻
-
-🔴 Issue 4: No Validation / Edge Cases
-	•	Duplicate tasks?
-	•	Empty title?
-	•	Invalid input?
-
-'''
-
-
-'''
-we need to separate this code to become production ready
-
-app/
- ├── main.py
- ├── models.py
- ├── schemas.py
- ├── routes/
- │     └── tasks.py
- ├── services/
- │     └── task_service.py
-
-🧠 First: What is “Separation of Concerns”?
-
-Right now your file does everything:
-	•	API routes
-	•	business logic
-	•	data model
-	•	storage
-
-👉 In production, we split responsibilities:
-Layer : Responsibility
-routes -> handle HTTP requests
-services -> business logic
-schemas -> request/response validation
-models -> DB structure (later)
-'''
-'''
-I have 
-
-
-# Till now
-# Route → Service → Data
-Project Till now: refer this commit: https://github.com/tamrakarmegha01/api-basics/commit/a04db95cc19e93f01e4f1e8322f497788c0c83b8
+# @app.delete("/tasks/{id}")
+# def delete_task(id: int):
+#     for t in tasks:
+#         if t["id"] == id:
+#             tasks.remove(t)
+#             return {"message": "Deleted", "id": id}
+#     return {"error": "Not Found"}
 
 
 
-#now we'll add sqllite database
-🧠 1️⃣ WHY We Add Database (Very Important)
+# ''' 
+# ⚠️ 2️⃣ What Needs Improvement (Important) after Level 4
 
-Right now your system:
+# 🔴 Issue 1: Global Variables
 
-task = []
+# tasks = []
+# task_id = 1
 
-❌ Problems:
-	•	Data lost when app restarts
-	•	Not scalable
-	•	Not shared across instances
-	•	Not production-ready
+# ❌ Problem:
+# 	•	Not scalable
+# 	•	Not thread-safe
+# 	•	Data lost on restart
 
-    ✅ With Database (now sqllite then PostgreSQL)
+# 👉 In real systems → use database
 
-You get:
+# 🔴 Issue 2: Error Handling
 
-✔ Persistent data
-✔ Scalable system
-✔ Multiple users support
-✔ Real-world backend behavior
+# return {"error": "Not Found"}
 
-🧠 2️⃣ WHAT We Are Adding
+# ❌ Not correct for APIs
 
-We will introduce:
+# 👉 Should return proper HTTP status codes
 
-🔵 PostgreSQL
+# 🔴 Issue 3: No Separation of Concerns
 
-👉 Actual database where data is stored
+# Everything in one file:
+# 	•	routes
+# 	•	logic
+# 	•	models
 
-🟣 SQLAlchemy
+# 👉 Not scalable
 
-👉 Python ORM (Object Relational Mapper)
+# ⸻
 
-👉 Converts:
+# 🔴 Issue 4: No Validation / Edge Cases
+# 	•	Duplicate tasks?
+# 	•	Empty title?
+# 	•	Invalid input?
 
-Task(title="abc")
-Flow after this ->
-
-Request → Route → Service → SQLAlchemy → PostgreSQL
+# '''
 
 
-🧠 3️⃣ Key Concepts (Must Understand)
+# '''
+# we need to separate this code to become production ready
 
-⸻
+# app/
+#  ├── main.py
+#  ├── models.py
+#  ├── schemas.py
+#  ├── routes/
+#  │     └── tasks.py
+#  ├── services/
+#  │     └── task_service.py
 
-🟢 ORM (Very Important)
+# 🧠 First: What is “Separation of Concerns”?
 
-Instead of writing SQL:
+# Right now your file does everything:
+# 	•	API routes
+# 	•	business logic
+# 	•	data model
+# 	•	storage
 
-SELECT * FROM tasks
-we write
+# 👉 In production, we split responsibilities:
+# Layer : Responsibility
+# routes -> handle HTTP requests
+# services -> business logic
+# schemas -> request/response validation
+# models -> DB structure (later)
+# '''
+# '''
+# I have 
 
-db.query(Task).all()
-cleaner+ safer
 
-Model vs Schema
+# # Till now
+# # Route → Service → Data
+# Project Till now: refer this commit: https://github.com/tamrakarmegha01/api-basics/commit/a04db95cc19e93f01e4f1e8322f497788c0c83b8
 
-Type -> Purpose
-Schema (Pydantic) ---> API input/output
-Model (SQLAlchemy) ---> Database -> structure
 
-New Project structure
-app/
- ├── main.py
- ├── db/
- │     ├── database.py
- │     └── models.py
- ├── schemas.py
- ├── routes/
- │     └── tasks.py
- ├── services/
- │     └── task_service.py
 
-'''
+# #now we'll add sqllite database
+# 🧠 1️⃣ WHY We Add Database (Very Important)
+
+# Right now your system:
+
+# task = []
+
+# ❌ Problems:
+# 	•	Data lost when app restarts
+# 	•	Not scalable
+# 	•	Not shared across instances
+# 	•	Not production-ready
+
+#     ✅ With Database (now sqllite then PostgreSQL)
+
+# You get:
+
+# ✔ Persistent data
+# ✔ Scalable system
+# ✔ Multiple users support
+# ✔ Real-world backend behavior
+
+# 🧠 2️⃣ WHAT We Are Adding
+
+# We will introduce:
+
+# 🔵 sql Lite
+
+# 👉 Actual database where data is stored
+
+# 🟣 SQLAlchemy
+
+# 👉 Python ORM (Object Relational Mapper)
+
+# 👉 Converts:
+
+# Task(title="abc")
+# Flow after this ->
+
+# Request → Route → Service → SQLAlchemy → PostgreSQL
+
+
+# 🧠 3️⃣ Key Concepts (Must Understand)
+
+# ⸻
+
+# 🟢 ORM (Very Important)
+
+# Instead of writing SQL:
+
+# SELECT * FROM tasks
+# we write
+
+# db.query(Task).all()
+# cleaner+ safer
+
+# Model vs Schema
+
+# Type -> Purpose
+# Schema (Pydantic) ---> API input/output
+# Model (SQLAlchemy) ---> Database -> structure
+
+# New Project structure
+# app/
+#  ├── main.py
+#  ├── db/
+#  │     ├── database.py
+#  │     └── models.py
+#  ├── schemas.py
+#  ├── routes/
+#  │     └── tasks.py
+#  ├── services/
+#  │     └── task_service.py
+
+# '''
+

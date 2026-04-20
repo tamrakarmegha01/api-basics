@@ -42,7 +42,7 @@ def update_task(task_id: int, updated: Task, db: Session = Depends(get_db)):
 
 @router.delete("/tasks/{task_id}")
 def delete_task(task_id: int, db: Session = Depends(get_db)):
-    success = task_service.delete_tasks(db, task_id)
+    success = task_service.delete_task(db, task_id)
     if not success:
         raise HTTPException(status_code=404, detail="Task not Found")
     return {"message": "Deleted", "task_id": task_id}
